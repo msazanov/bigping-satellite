@@ -1,0 +1,8 @@
+/dist/
+/.satellite/
+/satellite
+/satellite.exe
+*.pem
+*.key
+*.json
+.env*
