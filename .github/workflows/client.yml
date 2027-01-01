@@ -34,6 +34,9 @@ jobs:
           ./build.sh dist
           cp install.sh install.ps1 dist/
           dist/satellite-linux-amd64 version
+          ./docker-context.sh dist "$RUNNER_TEMP/satellite-context" /etc/ssl/certs/ca-certificates.crt
+          docker build --network=none -t bigping-satellite:ci "$RUNNER_TEMP/satellite-context"
+          docker run --network=none --rm bigping-satellite:ci version
           cd dist
           sha256sum satellite-* install.* > SHA256SUMS
           sha256sum -c SHA256SUMS
